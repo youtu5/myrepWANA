@@ -50,6 +50,7 @@
             align-items: center;
             padding: 60px 20px;
             position: relative;
+            overflow: hidden; /* Предотвращает появление скролла из-за фонового пятна */
         }
 
         .main-section::before {
@@ -63,11 +64,12 @@
             background-color: rgba(255, 255, 255, 0.1);
             border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
             z-index: 1;
+            transition: width 0.3s, height 0.3s;
         }
 
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+            grid-template-columns: repeat(2, 1fr); /* 2 колонки по умолчанию */
             gap: 20px;
             max-width: 700px;
             width: 100%;
@@ -104,23 +106,73 @@
             font-size: 12px;
         }
 
+        /* =========================================
+           АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ (от 769px до 1024px)
+           ========================================= */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .main-section {
+                padding: 40px 20px;
+            }
+            .grid-container {
+                max-width: 90%; /* Расширяем сетку на планшетах */
+                gap: 15px;
+            }
+            .card {
+                padding: 25px;
+            }
+            .main-section::before {
+                width: 500px;
+                height: 500px;
+            }
+        }
+
+        /* =========================================
+           АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (до 768px)
+           ========================================= */
         @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
             .burger-menu {
                 display: block; 
             }
 
+            .main-section {
+                padding: 40px 15px;
+            }
+
             .main-section::before {
-                width: 400px;
-                height: 400px;
+                width: 350px;
+                height: 350px;
             }
 
             .grid-container {
-                grid-template-columns: 1fr; 
-                padding: 0 10px;
+                grid-template-columns: 1fr; /* В одну колонку */
+                gap: 15px;
+                padding: 0;
             }
 
             .card {
                 padding: 20px;
+            }
+            
+            .card-number {
+                font-size: 28px;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* =========================================
+           ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ (до 400px)
+           ========================================= */
+        @media (max-width: 400px) {
+            .card {
+                padding: 15px;
+            }
+            .main-section::before {
+                width: 280px;
+                height: 280px;
             }
         }
     </style>
